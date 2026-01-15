@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SaaS Culinaire - Version 9</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            color: #111827;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        header .tagline {
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        header .right-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header .status-mini {
+            font-size: 12px;
+            background: #1f2937;
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+
+        .logout-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #f97316;
+            background: #f97316;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #ea580c;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px 40px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #9ca3af;
+            padding: 12px 16px 18px;
+        }
+
+        /* SECTION LOGIN */
+
+        #login-section {
+            max-width: 420px;
+            margin: 60px auto;
+            background: white;
+            padding: 24px 22px 26px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        #login-section h2 {
+            margin-top: 0;
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        #login-section p {
+            font-size: 14px;
+            color: #6b7280;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .login-field {
+            margin-bottom: 12px;
+        }
+
+        .login-field label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .login-field input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+        }
+
+        #login-button {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 999px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        #login-button:hover {
+            background: #2563eb;
+        }
+
+        #login-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        /* SECTION APP CONTAINER */
+
+        #app-container {
+            display: none;
+        }
+
+        /* HOME (page d’accueil) */
+
+        #home-section {
+            display: block;
+        }
+
+        .hero {
+            margin-top: 20px;
+            background: #111827;
+            border-radius: 16px;
+            overflow: hidden;
+            color: white;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-content {
+            padding: 18px 20px 20px;
+        }
+
+        .hero-title {
+            font-size: 26px;
+            margin: 0 0 6px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: #d1d5db;
+            margin: 0 0 10px;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .hero-badge {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.7);
+            border: 1px solid rgba(148,163,184,0.6);
+        }
+
+        .hero-actions {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .hero-button {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .hero-button-primary {
+            background: #f97316;
+            color: white;
+        }
+
+        .hero-button-primary:hover {
+            background: #ea580c;
+        }
+
+        .hero-button-secondary {
+            background: transparent;
+            color: #e5e7eb;
+            border: 1px solid #4b5563;
+        }
+
+        .hero-button-secondary:hover {
+            background: rgba(15,23,42,0.5);
+        }
+
+        /* --- MENU PRO --- */
+
+        .home-menu-title {
+            margin-top: 40px;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .home-menu-subtitle {
+            text-align: center;
+            font-size: 15px;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 900px) {
+            .home-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .home-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .home-card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .home-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+        }
+
+        .home-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .home-card-icon {
+            font-size: 34px;
+        }
+
+        .home-card-badge {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .home-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .home-card-desc {
+            font-size: 14px;
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .home-card-footer {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .locked {
+            opacity: 0.6;
+        }
+
+        .locked::after {
+            content: " 🔒";
+            font-size: 16px;
+        }
+
+        .home-deco {
+            margin-top: 26px;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+        }
+
+        .home-deco-image {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .home-deco-text {
+            padding: 12px 16px 14px;
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        /* APP (section application complète) */
+
+        #app-section {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .app-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .app-header-bar-left {
+            font-size: 14px;
+        }
+
+        .app-header-bar-right {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .back-home-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 999px;
+            border: none;
+            background: #111827;
+            color: white;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .back-home-btn:hover {
+            background: #020617;
+        }
+
+        .status-bar {
+            background: #e5e7eb;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #111827;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-trial {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-premium {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 3fr 1.5fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .toolbar {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .toolbar-top,
+        .toolbar-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toolbar-bottom {
+            margin-top: 8px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+        }
+
+        button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        input, select {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+        }
+
+        .search-input {
+            width: 260px;
+        }
+
+        .ia-input {
+            width: 260px;
+        }
+
+        /* Parcours pays -> type -> recettes */
+
+        #browse-container {
+            margin-bottom: 10px;
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        #browse-container h3 {
+            margin-top: 0;
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .browse-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .browse-label {
+            font-size: 13px;
+            color: #4b5563;
+        }
+
+        #recipes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .recipe {
+            background: white;
+            padding: 12px 14px;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+
+        .recipe-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recipe h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #111827;
+            cursor: pointer;
+        }
+
+        .recipe h2:hover {
+            text-decoration: underline;
+        }
+
+        .badge-country {
+            font-size: 11px;
+            background: #e5e7eb;
+            color: #374151;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+
+        .meta {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .ingredients {
+            font-size: 13px;
+            color: #374151;
+        }
+
+        .ingredients strong {
+            font-weight: 600;
+        }
+
+        .checkbox-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0;
+            margin-left: 6px;
+        }
+
+        .favorite-btn span {
+            color: #d1d5db;
+        }
+
+        .favorite-btn.favori span {
+            color: #fbbf24;
+        }
+
+        .favorite-btn:disabled span {
+            color: #9ca3af;
+        }
+
+        #panier {
+            background: #fef3c7;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        #panier h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #92400e;
+        }
+
+        #panier ul {
+            padding-left: 20px;
+            margin: 8px 0 0;
+        }
+
+        #panier li {
+            margin-bottom: 2px;
+        }
+
+        #favoris {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            font-size: 14px;
+        }
+
+        #favoris h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #111827;
+        }
+
+        #favoris ul {
+            padding-left: 20px;
+            margin: 8px 0 0;
+        }
+
+        #favoris li {
+            margin-bottom: 4px;
+            cursor: pointer;
+            color: #1d4ed8;
+        }
+
+        #favoris li:hover {
+            text-decoration: underline;
+        }
+
+        .bonus-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            font-size: 14px;
+        }
+
+        .bonus-section h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #111827;
+        }
+
+        .empty-message {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* Modale détails recette */
+
+        #modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+
+        #modal {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            padding: 18px 20px 16px;
+            position: relative;
+        }
+
+        #modal h2 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #111827;
+        }
+
+        #modal .modal-meta {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        #modal .modal-section {
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+
+        #modal .modal-section strong {
+            font-weight: 600;
+        }
+
+        #modal-close {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            border: none;
+            background: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        #modal-close:hover {
+            color: #111827;
+        }
+
+        .modal-actions {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        #modal-favorite-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #fbbf24;
+            border: none;
+            color: #78350f;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        #modal-favorite-btn:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SECTION LOGIN (obligatoire avant accès au SaaS) -->
+<section id="login-section">
+    <h2>Connexion / Création de compte</h2>
+    <p>
+        Crée ton compte ou connecte‑toi pour accéder à ton assistant culinaire.  
+        Un compte = un accès en <strong>version d’essai</strong> par défaut.
+    </p>
+    <div class="login-field">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" placeholder="ton.email@example.com">
+    </div>
+    <div class="login-field">
+        <label for="login-password">Mot de passe</label>
+        <input type="password" id="login-password" placeholder="••••••••">
+    </div>
+    <button id="login-button" onclick="handleLogin()">Se connecter / Créer mon compte</button>
+    <div id="login-note">
+        En te connectant, tu bascules automatiquement en <strong>version d’essai</strong>.  
+        Le passage en Premium se fait ensuite dans l’application.
+    </div>
+</section>
+
+<!-- CONTENEUR APP (visible seulement après connexion) -->
+<div id="app-container" style="display:none;">
+
+<header>
+    <div>
+        <h1>Mon assistant culinaire</h1>
+        <div class="tagline">Recettes, menus, IA, panier… tout pour cuisiner facilement.</div>
+    </div>
+    <div class="right-header">
+        <div class="status-mini">
+            Statut : <span id="header-status-text">Essai</span>
+        </div>
+        <button class="logout-btn" onclick="logout()">Déconnexion</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- SECTION HOME (accueil) -->
+    <section id="home-section">
+        <div class="hero">
+            <div class="hero-image" style="background-image:url('banner.jpg');"></div>
+            <div class="hero-content">
+                <h2 class="hero-title">Ton assistant culinaire intelligent</h2>
+                <p class="hero-subtitle">
+                    Découvre des recettes adaptées à ton temps, ton frigo, ton envie… et ton budget.
+                </p>
+                <div class="hero-badges">
+                    <span class="hero-badge">Compte requis</span>
+                    <span class="hero-badge">Version d’essai par défaut</span>
+                    <span class="hero-badge">Premium illimité</span>
+                </div>
+                <div class="hero-actions">
+                    <button class="hero-button hero-button-primary" onclick="openAppFromHome('all')">
+                        Explorer les recettes
+                    </button>
+                    <button class="hero-button hero-button-secondary" onclick="setPremium(); openAppFromHome('all')">
+                        Passer Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="home-menu-title">Ce que tu peux faire</h3>
+        <p class="home-menu-subtitle">
+            Choisis une action ci-dessous. L’application s’ouvrira directement sur la fonctionnalité souhaitée.
+        </p>
+
+        <div class="home-grid">
+
+            <div class="home-card" onclick="openAppFromHome('all')">
+                <div class="home-card-header">
+                    <div class="home-card-icon">🍽️</div>
+                    <span class="home-card-badge">Essai & Premium</span>
+                </div>
+                <div class="home-card-title">Voir toutes les recettes</div>
+                <div class="home-card-desc">Choisis un pays, puis un type de plat.</div>
+                <div class="home-card-footer">Parcours guidé.</div>
+            </div>
+
+            <div class="home-card locked" onclick="openAppFromHome('random')">
+                <div class="home-card-header">
+                    <div class="home-card-icon">🎲</div>
+                    <span class="home-card-badge">Premium</span>
+                </div>
+                <div class="home-card-title">Surprends-moi</div>
+                <div class="home-card-desc">Une recette aléatoire instantanée.</div>
+                <div class="home-card-footer">Réservé au Premium.</div>
+            </div>
+
+            <div class="home-card locked" onclick="openAppFromHome('quick')">
+                <div class="home-card-header">
+                    <div class="home-card-icon">⚡</div>
+                    <span class="home-card-badge">Premium</span>
+                </div>
+                <div class="home-card-title">Mode flemme</div>
+                <div class="home-card-desc">Recettes rapides en moins de 15 minutes.</div>
+                <div class="home-card-footer">Réservé au Premium.</div>
+            </div>
+
+            <div class="home-card locked" onclick="openAppFromHome('search')">
+                <div class="home-card-header">
+                    <div class="home-card-icon">🔍</div>
+                    <span class="home-card-badge">Premium</span>
+                </div>
+                <div class="home-card-title">Recherche par ingrédients</div>
+                <div class="home-card-desc">Dis ce que tu as dans ton frigo.</div>
+                <div class="home-card-footer">Réservé au Premium.</div>
+            </div>
+
+            <div class="home-card locked" onclick="openAppFromHome('panier')">
+                <div class="home-card-header">
+                    <div class="home-card-icon">🧺</div>
+                    <span class="home-card-badge">Premium</span>
+                </div>
+                <div class="home-card-title">Créer mon panier</div>
+                <div class="home-card-desc">Liste de courses automatique.</div>
+                <div class="home-card-footer">Réservé au Premium.</div>
+            </div>
+
+            <div class="home-card" onclick="openAppFromHome('menu')">
+                <div class="home-card-header">
+                    <div class="home-card-icon">🌍</div>
+                    <span class="home-card-badge">Essai & Premium</span>
+                </div>
+                <div class="home-card-title">Menu par pays</div>
+                <div class="home-card-desc">Entrée, plat, dessert inspirés d’un pays.</div>
+                <div class="home-card-footer">Inclus dans l’essai.</div>
+            </div>
+
+            <div class="home-card" onclick="openAppFromHome('favoris')">
+                <div class="home-card-header">
+                    <div class="home-card-icon">⭐</div>
+                    <span class="home-card-badge">Essai & Premium</span>
+                </div>
+                <div class="home-card-title">Mes favoris</div>
+                <div class="home-card-desc">Retrouve tes recettes préférées.</div>
+                <div class="home-card-footer">Inclus dans l’essai.</div>
+            </div>
+
+            <div class="home-card locked" onclick="openAppFromHome('ia')">
+                <div class="home-card-header">
+                    <div class="home-card-icon">🤖</div>
+                    <span class="home-card-badge">Premium</span>
+                </div>
+                <div class="home-card-title">Recette IA</div>
+                <div class="home-card-desc">Génère une recette avec l’IA.</div>
+                <div class="home-card-footer">Réservé au Premium.</div>
+            </div>
+
+            <div class="home-card" onclick="setPremium(); openAppFromHome('all')">
+                <div class="home-card-header">
+                    <div class="home-card-icon">👑</div>
+                    <span class="home-card-badge">Upgrade</span>
+                </div>
+                <div class="home-card-title">Passer Premium</div>
+                <div class="home-card-desc">Débloque toutes les fonctionnalités.</div>
+                <div class="home-card-footer">Simulation locale.</div>
+            </div>
+
+        </div>
+
+        <div class="home-deco">
+            <div class="home-deco-image" style="background-image:url('ingredients.jpg');"></div>
+            <div class="home-deco-text">
+                Une cuisine réussie, ce n’est pas que la recette. C’est aussi le bon outil, au bon moment.  
+                Ici, tu construis ton propre assistant culinaire, pas juste un site de recettes.
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION APP (application) -->
+    <section id="app-section">
+        <div class="app-header-bar">
+            <div class="app-header-bar-left">
+                Application culinaire — <span id="app-context-text">Toutes les recettes</span>
+            </div>
+            <div class="app-header-bar-right">
+                <button class="back-home-btn" onclick="backToHome()">
+                    <span>←</span> <span>Retour à l’accueil</span>
+                </button>
+                <button class="logout-btn" onclick="logout()">Déconnexion</button>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div>
+                <span>Statut : <span id="status-label" class="status-badge status-trial">Essai</span></span>
+            </div>
+            <div>
+                <button id="btn-go-premium" onclick="setPremium()">Passer Premium</button>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="toolbar-top">
+                <div>
+                    <button id="btn-all" onclick="startBrowseFlow()">Toutes les recettes</button>
+                    <button id="btn-random" onclick="loadRandom()">Surprends-moi</button>
+                    <button id="btn-quick" onclick="loadQuick()">Mode flemme</button>
+                    <button id="btn-panier" onclick="createPanier()">Créer mon panier</button>
+                </div>
+                <div>
+                    <input id="iaInput" class="ia-input" placeholder="Ex: poulet, riz, curry">
+                    <button id="btn-ia" onclick="generateIA()">Créer une recette IA</button>
+                </div>
+            </div>
+
+            <div class="toolbar-bottom">
+                <div>
+                    <input id="searchInput" class="search-input" placeholder="Ex: ail, pâtes, tomate">
+                    <button id="btn-search" onclick="searchIngredients()">Rechercher</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parcours guidé pays -> type -> recettes -->
+        <div id="browse-container" style="display:none;"></div>
+
+        <div class="layout">
+            <div>
+                <div id="recipes"></div>
+            </div>
+
+            <div>
+                <div id="panier"></div>
+
+                <div id="favoris">
+                    <h2>Mes favoris</h2>
+                    <p class="empty-message" id="favoris-empty">Aucun favori pour l’instant.</p>
+                    <ul id="favoris-list"></ul>
+                </div>
+
+                <div class="bonus-section">
+                    <h2>Bonus : Menu par pays</h2>
+                    <p style="color:#6b7280; margin-top: 0;">
+                        Inclus dans l’essai et en Premium. Génère un menu (entrée, plat, dessert) pour un pays donné.
+                    </p>
+                    <select id="countrySelect">
+                        <option value="Italie">Italie</option>
+                        <option value="France">France</option>
+                        <option value="Inde">Inde</option>
+                    </select>
+                    <button id="btn-menu" onclick="loadMenu()">Afficher le menu</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © Mon assistant culinaire
+</footer>
+
+<!-- Modale détails recette -->
+<div id="modal-overlay">
+    <div id="modal">
+        <button id="modal-close" onclick="closeModal()">×</button>
+        <h2 id="modal-title"></h2>
+        <div class="modal-meta" id="modal-meta"></div>
+        <div class="modal-section" id="modal-ingredients"></div>
+        <div class="modal-section" id="modal-instructions"></div>
+        <div class="modal-section" id="modal-allergies"></div>
+        <div class="modal-actions">
+            <button id="modal-favorite-btn" onclick="toggleFavoriFromModal()">Ajouter aux favoris ★</button>
+        </div>
+    </div>
+</div>
+
+</div> <!-- fin #app-container -->
+
+<script>
+    const API = "http://127.0.0.1:8000";
+
+    let selectedRecipes = [];
+    let favoris = [];
+    let currentRecipes = [];
+    let allRecipesFromAPI = [];
+
+    // LOGIN / COMPTE
+
+    function isLoggedIn() {
+        return localStorage.getItem("saas_logged_in") === "true";
+    }
+
+    function handleLogin() {
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value.trim();
+
+        if (!email || !password) {
+            alert("Merci de renseigner un email et un mot de passe.");
+            return;
+        }
+
+        localStorage.setItem("saas_logged_in", "true");
+
+        if (!localStorage.getItem("saas_status")) {
+            localStorage.setItem("saas_status", "trial");
+        }
+
+        showApp();
+        initAppAfterLogin();
+    }
+
+    function logout() {
+        localStorage.removeItem("saas_logged_in");
+        localStorage.removeItem("saas_status");
+        location.reload();
+    }
+
+    function showApp() {
+        document.getElementById("login-section").style.display = "none";
+        document.getElementById("app-container").style.display = "block";
+    }
+
+    // STATUT
+
+    function getStatus() {
+        return localStorage.getItem("saas_status") || "trial";
+    }
+
+    function setStatus(status) {
+        localStorage.setItem("saas_status", status);
+        updateUIForStatus();
+        updateHeaderStatus();
+    }
+
+    function setPremium() {
+        setStatus("premium");
+    }
+
+    function isFeatureAllowed(feature) {
+        const status = getStatus();
+
+        if (status === "premium") {
+            return true;
+        }
+
+        const blockedInTrial = ["ia", "surprise", "flemme", "panier", "search"];
+        return !blockedInTrial.includes(feature);
+    }
+
+    function updateHeaderStatus() {
+        const status = getStatus();
+        const el = document.getElementById("header-status-text");
+        if (!el) return;
+        if (status === "trial") el.textContent = "Essai";
+        else if (status === "premium") el.textContent = "Premium";
+    }
+
+    function updateUIForStatus() {
+        const status = getStatus();
+        const statusLabel = document.getElementById("status-label");
+
+        if (statusLabel) {
+            statusLabel.className = "status-badge";
+            if (status === "trial") {
+                statusLabel.textContent = "Essai";
+                statusLabel.classList.add("status-trial");
+            } else if (status === "premium") {
+                statusLabel.textContent = "Premium (illimité)";
+                statusLabel.classList.add("status-premium");
+            }
+        }
+
+        if (document.getElementById("btn-all")) {
+            document.getElementById("btn-all").disabled = false;
+            document.getElementById("btn-random").disabled = !isFeatureAllowed("surprise");
+            document.getElementById("btn-quick").disabled = !isFeatureAllowed("flemme");
+            document.getElementById("btn-panier").disabled = !isFeatureAllowed("panier");
+            document.getElementById("btn-ia").disabled = !isFeatureAllowed("ia");
+            document.getElementById("btn-search").disabled = !isFeatureAllowed("search");
+            document.getElementById("btn-menu").disabled = false; // menu dispo essai & premium
+        }
+
+        const favorisBox = document.getElementById("favoris");
+        if (favorisBox) {
+            favorisBox.style.opacity = "1";
+        }
+
+        loadAll();
+    }
+
+    // NAVIGATION HOME / APP
+
+    function openAppFromHome(mode) {
+        document.getElementById("home-section").style.display = "none";
+        document.getElementById("app-section").style.display = "block";
+
+        const mapping = {
+            all: "Parcours guidé : pays → type → recettes",
+            random: "Surprends-moi",
+            quick: "Mode flemme",
+            search: "Recherche par ingrédients",
+            panier: "Créer mon panier",
+            menu: "Menu par pays",
+            favoris: "Mes favoris",
+            ia: "Recette IA"
+        };
+        document.getElementById("app-context-text").textContent = mapping[mode] || "Toutes les recettes";
+
+        if (mode === "all") {
+            startBrowseFlow();
+        } else if (mode === "random") {
+            loadRandom();
+        } else if (mode === "quick") {
+            loadQuick();
+        } else if (mode === "search") {
+            document.getElementById("searchInput").focus();
+        } else if (mode === "panier") {
+            loadAll();
+        } else if (mode === "menu") {
+            loadMenu();
+        } else if (mode === "favoris") {
+            loadAll();
+        } else if (mode === "ia") {
+            document.getElementById("iaInput").focus();
+        }
+    }
+
+    function backToHome() {
+        document.getElementById("app-section").style.display = "none";
+        document.getElementById("home-section").style.display = "block";
+    }
+
+    // RECETTES
+
+    async function fetchAllBaseRecipes() {
+        const response = await fetch(API + "/recipes");
+        const data = await response.json();
+        allRecipesFromAPI = data;
+    }
+
+    async function loadAll() {
+        const response = await fetch(API + "/recipes");
+        const data = await response.json();
+        allRecipesFromAPI = data;
+        currentRecipes = data;
+        displayRecipes(currentRecipes);
+    }
+
+    async function loadRandom() {
+        if (!isFeatureAllowed("surprise")) {
+            alert("Cette fonction est réservée au Premium.");
+            return;
+        }
+        const response = await fetch(API + "/recipes/surprends-moi");
+        const data = await response.json();
+        currentRecipes = [data];
+        document.getElementById("browse-container").style.display = "none";
+        displayRecipes(currentRecipes);
+    }
+
+    async function loadQuick() {
+        if (!isFeatureAllowed("flemme")) {
+            alert("Cette fonction est réservée au Premium.");
+            return;
+        }
+        const response = await fetch(API + "/recipes/mode-flemme?max_time=15");
+        const data = await response.json();
+        currentRecipes = data;
+        document.getElementById("browse-container").style.display = "none";
+        displayRecipes(currentRecipes);
+    }
+
+    async function searchIngredients() {
+        if (!isFeatureAllowed("search")) {
+            alert("Cette fonction est réservée au Premium.");
+            return;
+        }
+
+        const input = document.getElementById("searchInput").value;
+        if (!input.trim()) return;
+
+        const response = await fetch(
+            API + "/recipes/que-faire-avec?ingredients=" + encodeURIComponent(input)
+        );
+        const data = await response.json();
+        currentRecipes = data;
+        document.getElementById("browse-container").style.display = "none";
+        displayRecipes(currentRecipes);
+    }
+
+    async function loadMenu() {
+        const status = getStatus();
+        if (!(status === "trial" || status === "premium")) {
+            alert("Fonction disponible en essai et en Premium.");
+            return;
+        }
+
+        const country = document.getElementById("countrySelect").value;
+        const response = await fetch(API + "/recipes/menu/" + country);
+        const data = await response.json();
+
+        if (data.message) {
+            document.getElementById("recipes").innerHTML =
+                "<p class='empty-message'>" + data.message + "</p>";
+            currentRecipes = [];
+            return;
+        }
+
+        const formatted = [];
+        if (typeof data.entrée === "object") formatted.push(data.entrée);
+        if (typeof data.plat === "object") formatted.push(data.plat);
+        if (typeof data.dessert === "object") formatted.push(data.dessert);
+
+        currentRecipes = formatted;
+        document.getElementById("browse-container").style.display = "none";
+        displayRecipes(currentRecipes);
+    }
+
+    async function generateIA() {
+        if (!isFeatureAllowed("ia")) {
+            alert("La génération de recettes IA est réservée au Premium.");
+            return;
+        }
+
+        const prompt = document.getElementById("iaInput").value;
+        if (!prompt.trim()) return;
+
+        const response = await fetch(API + "/recipes/ia?prompt=" + encodeURIComponent(prompt));
+        const data = await response.json();
+
+        currentRecipes = [data];
+        document.getElementById("browse-container").style.display = "none";
+        displayRecipes(currentRecipes);
+    }
+
+    function displayRecipes(recipes) {
+        const container = document.getElementById("recipes");
+        if (!container) return;
+
+        container.innerHTML = "";
+        selectedRecipes = [];
+
+        if (!recipes || !recipes.length) {
+            container.innerHTML = "<p class='empty-message'>Aucune recette trouvée.</p>";
+            return;
+        }
+
+        const canFavoris = true;
+
+        recipes.forEach(recipe => {
+            const id = recipe.id;
+
+            const div = document.createElement("div");
+            div.className = "recipe";
+            const isFavori = favoris.some(f => f.id === id);
+
+            const name = recipe.name || recipe.nom;
+            const country = recipe.country || recipe.pays || "Inconnu";
+            const type = recipe.type || "";
+            const time = recipe.time ? recipe.time + " min" : (recipe.temps || "");
+            const diff = recipe.difficulty ? "⭐".repeat(recipe.difficulty) : (recipe.difficulté || "");
+            const ingredients = (recipe.ingredients || recipe.ingrédients || []).join(", ");
+
+            div.innerHTML = `
+                <div class="checkbox-container">
+                    <input type="checkbox" ${isFeatureAllowed("panier") ? "" : "disabled"} onchange="toggleRecipe(${id}, this.checked)">
+                </div>
+                <div class="recipe-header">
+                    <h2 onclick="openModal(${id})">${name}</h2>
+                    <span class="badge-country">${country}</span>
+                    <button class="favorite-btn ${isFavori ? 'favori' : ''}" ${canFavoris ? `onclick="toggleFavori(event, ${id})"` : "disabled"}>
+                        <span>★</span>
+                    </button>
+                </div>
+                <div class="meta">
+                    ${type} • ${time} • ${diff}
+                </div>
+                <div class="ingredients">
+                    <strong>Ingrédients :</strong> ${ingredients}
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function toggleRecipe(id, checked) {
+        if (!isFeatureAllowed("panier")) {
+            alert("Le panier est réservé au Premium.");
+            return;
+        }
+
+        if (checked) {
+            if (!selectedRecipes.includes(id)) {
+                selectedRecipes.push(id);
+            }
+        } else {
+            selectedRecipes = selectedRecipes.filter(r => r !== id);
+        }
+    }
+
+    async function createPanier() {
+        if (!isFeatureAllowed("panier")) {
+            alert("Le panier est réservé au Premium.");
+            return;
+        }
+
+        const panierDiv = document.getElementById("panier");
+
+        if (selectedRecipes.length === 0) {
+            panierDiv.innerHTML = "<p class='empty-message'>Aucune recette sélectionnée pour le panier.</p>";
+            return;
+        }
+
+        const response = await fetch(API + "/recipes/panier", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(selectedRecipes)
+        });
+
+        const data = await response.json();
+
+        if (data.message) {
+            panierDiv.innerHTML = "<p class='empty-message'>" + data.message + "</p>";
+            return;
+        }
+
+        panierDiv.innerHTML = `
+            <h2>Panier de courses</h2>
+            <p><strong>Recettes sélectionnées :</strong> ${data.recettes_sélectionnées.join(", ")}</p>
+            <p><strong>Ingrédients nécessaires :</strong></p>
+            <ul>
+                ${data.panier_de_courses.map(i => `<li>${i}</li>`).join("")}
+            </ul>
+        `;
+    }
+
+    function toggleFavori(event, id) {
+        event.stopPropagation();
+
+        const recipe = currentRecipes.find(r => r.id === id);
+        if (!recipe) return;
+
+        const index = favoris.findIndex(f => f.id === id);
+        if (index === -1) {
+            favoris.push({ id, name: recipe.name || recipe.nom });
+        } else {
+            favoris.splice(index, 1);
+        }
+
+        updateFavorisUI();
+        displayRecipes(currentRecipes);
+
+        const modalBtn = document.getElementById("modal-favorite-btn");
+        if (modalBtn && modalBtn.dataset.id == id) {
+            updateModalFavoriteButton(id);
+        }
+    }
+
+    function updateFavorisUI() {
+        const list = document.getElementById("favoris-list");
+        const empty = document.getElementById("favoris-empty");
+
+        if (!list || !empty) return;
+
+        list.innerHTML = "";
+
+        if (!favoris.length) {
+            empty.style.display = "block";
+            return;
+        }
+
+        empty.style.display = "none";
+
+        favoris.forEach(f => {
+            const li = document.createElement("li");
+            li.textContent = f.name;
+            li.onclick = () => focusFavori(f.id);
+            list.appendChild(li);
+        });
+    }
+
+    function focusFavori(id) {
+        const recipe = currentRecipes.find(r => r.id === id);
+        if (recipe) {
+            openModal(id);
+        } else {
+            alert("Cette recette n’est pas dans la liste affichée actuellement.");
+        }
+    }
+
+    function openModal(id) {
+        const recipe = currentRecipes.find(r => r.id === id);
+        if (!recipe) return;
+
+        document.getElementById("modal-title").textContent = recipe.name || recipe.nom;
+
+        const pays = recipe.country || recipe.pays || "Inconnu";
+        const type = recipe.type || "";
+        const temps = recipe.time ? recipe.time + " minutes" : (recipe.temps || "");
+        const diff = recipe.difficulty ? "⭐".repeat(recipe.difficulty) : (recipe.difficulté || "");
+
+        document.getElementById("modal-meta").textContent =
+            [pays, type, temps, diff].filter(Boolean).join(" • ");
+
+        document.getElementById("modal-ingredients").innerHTML =
+            "<strong>Ingrédients :</strong> " + (recipe.ingredients || recipe.ingrédients || []).join(", ");
+
+        document.getElementById("modal-instructions").innerHTML =
+            "<strong>Instructions :</strong> " + (recipe.instructions || "");
+
+        const allergies = recipe.allergies || [];
+        document.getElementById("modal-allergies").innerHTML =
+            "<strong>Allergies :</strong> " + (allergies.length ? allergies.join(", ") : "Aucune");
+
+        const modalBtn = document.getElementById("modal-favorite-btn");
+        modalBtn.dataset.id = id;
+        updateModalFavoriteButton(id);
+
+        document.getElementById("modal-overlay").style.display = "flex";
+    }
+
+    function updateModalFavoriteButton(id) {
+        const modalBtn = document.getElementById("modal-favorite-btn");
+        const isFavori = favoris.some(f => f.id === id);
+        if (isFavori) {
+            modalBtn.textContent = "Retirer des favoris ★";
+        } else {
+            modalBtn.textContent = "Ajouter aux favoris ★";
+        }
+    }
+
+    function toggleFavoriFromModal() {
+        const modalBtn = document.getElementById("modal-favorite-btn");
+        const id = parseInt(modalBtn.dataset.id, 10);
+        const recipe = currentRecipes.find(r => r.id === id);
+        if (!recipe) return;
+
+        const index = favoris.findIndex(f => f.id === id);
+        if (index === -1) {
+            favoris.push({ id, name: recipe.name || recipe.nom });
+        } else {
+            favoris.splice(index, 1);
+        }
+
+        updateFavorisUI();
+        updateModalFavoriteButton(id);
+        displayRecipes(currentRecipes);
+    }
+
+    function closeModal() {
+        document.getElementById("modal-overlay").style.display = "none";
+    }
+
+    // Parcours guidé : pays -> type -> recettes
+
+    function startBrowseFlow() {
+        document.getElementById("browse-container").style.display = "block";
+        document.getElementById("browse-container").innerHTML = `
+            <h3>Parcours guidé :</h3>
+            <div class="browse-row">
+                <span class="browse-label">1. Choisis un pays :</span>
+                <select id="browse-country"></select>
+            </div>
+            <div class="browse-row">
+                <span class="browse-label">2. Choisis un type de plat :</span>
+                <select id="browse-type">
+                    <option value="potage">Potage</option>
+                    <option value="entrée">Entrée</option>
+                    <option value="plat">Plat</option>
+                    <option value="dessert">Dessert</option>
+                </select>
+            </div>
+            <div class="browse-row">
+                <button onclick="applyBrowseFilter()">Voir les recettes filtrées</button>
+            </div>
+        `;
+
+        buildCountryList();
+        const container = document.getElementById("recipes");
+        if (container) {
+            container.innerHTML = "<p class='empty-message'>Choisis un pays et un type de plat pour afficher les recettes.</p>";
+        }
+    }
+
+    function buildCountryList() {
+        const select = document.getElementById("browse-country");
+        if (!select) return;
+
+        const countriesSet = new Set();
+        (allRecipesFromAPI || []).forEach(r => {
+            const c = (r.country || r.pays || "").trim();
+            if (c) countriesSet.add(c);
+        });
+
+        let countries = Array.from(countriesSet);
+        countries.sort((a, b) => a.localeCompare(b, "fr"));
+
+        if (!countries.length) {
+            countries = ["Italie", "France", "Espagne", "Maroc", "Inde"];
+        }
+
+        select.innerHTML = "";
+        countries.forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            select.appendChild(opt);
+        });
+    }
+
+    function applyBrowseFilter() {
+        const countrySelect = document.getElementById("browse-country");
+        const typeSelect = document.getElementById("browse-type");
+        if (!countrySelect || !typeSelect) return;
+
+        const chosenCountry = countrySelect.value;
+        const chosenType = typeSelect.value;
+
+        const filtered = (allRecipesFromAPI || []).filter(r => {
+            const c = (r.country || r.pays || "").toLowerCase();
+            const t = (r.type || "").toLowerCase();
+            return c === chosenCountry.toLowerCase() && t.includes(chosenType.toLowerCase());
+        });
+
+        currentRecipes = filtered;
+        displayRecipes(currentRecipes);
+    }
+
+    // INIT
+
+    async function initAppAfterLogin() {
+        await fetchAllBaseRecipes();
+        updateUIForStatus();
+        updateHeaderStatus();
+    }
+
+    (async function init() {
+        if (isLoggedIn()) {
+            showApp();
+            await initAppAfterLogin();
+        } else {
+            document.getElementById("login-section").style.display = "block";
+        }
+    })();
+</script>
+
+</body>
+</html>
